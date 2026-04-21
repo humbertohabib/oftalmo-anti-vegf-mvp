@@ -1,0 +1,23 @@
+{
+  "name": "oftalmo-anti-vegf-mvp",
+  "version": "0.1.0",
+  "description": "MVP multiplataforma para acompanhamento de pacientes em tratamento intravitreo anti-VEGF.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "oftalmologia",
+    "anti-vegf",
+    "saude",
+    "lgpd",
+    "render"
+  ],
+  "author": "Humberto Habib",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

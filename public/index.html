@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f766e">
+    <title>Oftalmo anti-VEGF</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MVP anti-VEGF</p>
+        <h1>Controle intravítreo</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="ghost-button" id="installButton" hidden>Instalar</button>
+        <button class="primary-button" id="runNotificationsButton">Rodar alertas</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="metrics" aria-label="Indicadores">
+        <article>
+          <span>Pacientes ativos</span>
+          <strong id="metricActive">0</strong>
+        </article>
+        <article>
+          <span>Atrasados</span>
+          <strong id="metricLate">0</strong>
+        </article>
+        <article>
+          <span>Próximos</span>
+          <strong id="metricUpcoming">0</strong>
+        </article>
+        <article>
+          <span>Adesão</span>
+          <strong id="metricAdherence">0%</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel form-panel" aria-label="Cadastro de paciente">
+          <div class="panel-title">
+            <h2>Novo paciente</h2>
+            <p>Dados mínimos para iniciar o seguimento.</p>
+          </div>
+
+          <form id="patientForm">
+            <label>
+              Nome completo
+              <input name="name" autocomplete="name" required placeholder="Ex.: Ana Souza">
+            </label>
+
+            <label>
+              Telefone
+              <input name="phone" autocomplete="tel" required placeholder="+55 11 99999-0000">
+            </label>
+
+            <label>
+              E-mail
+              <input name="email" type="email" autocomplete="email" placeholder="opcional">
+            </label>
+
+            <label>
+              Diagnóstico
+              <select name="diagnosis" required>
+                <option value="DMRI neovascular">DMRI neovascular</option>
+                <option value="Edema macular diabético">Edema macular diabético</option>
+                <option value="Oclusão venosa da retina">Oclusão venosa da retina</option>
+                <option value="Membrana neovascular miópica">Membrana neovascular miópica</option>
+                <option value="Outra indicação retiniana">Outra indicação retiniana</option>
+              </select>
+            </label>
+
+            <div class="field-grid">
+              <label>
+                Olho
+                <select name="treatedEye" required>
+                  <option value="OD">OD</option>
+                  <option value="OE">OE</option>
+                  <option value="AO">AO</option>
+                </select>
+              </label>
+
+              <label>
+                Medicação
+                <select name="medication">
+                  <option>Aflibercepte</option>
+                  <option>Ranibizumabe</option>
+                  <option>Bevacizumabe</option>
+                  <option>Faricimabe</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Protocolo
+              <select name="protocolType" id="protocolType">
+                <option value="TE">Tratar e Estender</option>
+                <option value="FIXO">Intervalo fixo</option>
+                <option value="PRN">PRN</option>
+              </select>
+            </label>
+
+            <div class="field-grid">
+              <label>
+                Intervalo inicial
+                <input name="intervalWeeks" type="number" min="4" max="16" step="2" value="6">
+              </label>
+
+              <label>
+                Início
+                <input name="startDate" type="date">
+              </label>
+            </div>
+
+            <div class="checkbox-row">
+              <label><input name="consentWhatsApp" type="checkbox" checked> WhatsApp autorizado</label>
+              <label><input name="consentPush" type="checkbox"> Push autorizado</label>
+            </div>
+
+            <label>
+              Observações
+              <textarea name="notes" rows="3" placeholder="Preferências de horário, cuidador, plano de aplicação"></textarea>
+            </label>
+
+            <button class="primary-button full" type="submit">Cadastrar paciente</button>
+          </form>
+        </aside>
+
+        <section class="main-column">
+          <nav class="tabs" aria-label="Visualizações">
+            <button class="tab active" data-view="patients">Pacientes</button>
+            <button class="tab" data-view="schedule">Agenda</button>
+            <button class="tab" data-view="late">Fora do timing</button>
+            <button class="tab" data-view="notifications">Alertas</button>
+          </nav>
+
+          <section class="toolbar" aria-label="Filtros">
+            <label class="search">
+              <span>Buscar</span>
+              <input id="searchInput" placeholder="Nome, diagnóstico ou telefone">
+            </label>
+            <select id="statusFilter" aria-label="Filtrar por status">
+              <option value="todos">Todos os status</option>
+              <option value="atrasado">Atrasados</option>
+              <option value="proximo">Próximos</option>
+              <option value="em_dia">Em dia</option>
+              <option value="sem_aplicacao">Sem aplicação</option>
+            </select>
+          </section>
+
+          <div id="patientsView" class="view active">
+            <div id="patientsList" class="patient-list"></div>
+          </div>
+
+          <div id="scheduleView" class="view">
+            <div class="panel compact">
+              <h2>Próximas ações</h2>
+              <div id="scheduleList" class="timeline"></div>
+            </div>
+          </div>
+
+          <div id="lateView" class="view">
+            <div class="panel compact">
+              <h2>Pacientes fora do timing</h2>
+              <div id="lateList" class="timeline"></div>
+            </div>
+          </div>
+
+          <div id="notificationsView" class="view">
+            <div class="panel compact">
+              <h2>Central de alertas</h2>
+              <div id="notificationsList" class="notification-list"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="applicationDialog">
+      <form method="dialog" id="applicationForm">
+        <header class="dialog-header">
+          <div>
+            <p class="eyebrow">Aplicação</p>
+            <h2 id="dialogPatientName">Registrar aplicação</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Fechar">×</button>
+        </header>
+
+        <input type="hidden" name="patientId">
+
+        <div class="field-grid">
+          <label>
+            Data
+            <input name="date" type="date" required>
+          </label>
+
+          <label>
+            Olho
+            <select name="eye">
+              <option value="OD">OD</option>
+              <option value="OE">OE</option>
+              <option value="AO">AO</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Medicação
+          <select name="medication">
+            <option>Aflibercepte</option>
+            <option>Ranibizumabe</option>
+            <option>Bevacizumabe</option>
+            <option>Faricimabe</option>
+          </select>
+        </label>
+
+        <label>
+          Resposta clínica
+          <select name="response">
+            <option value="manter">Manter intervalo</option>
+            <option value="seca_estavel">Seco/estável: estender</option>
+            <option value="atividade">Atividade: reduzir</option>
+          </select>
+        </label>
+
+        <label>
+          Nota clínica
+          <textarea name="notes" rows="3" placeholder="OCT, acuidade, intercorrências"></textarea>
+        </label>
+
+        <button class="primary-button full" value="default">Salvar aplicação</button>
+      </form>
+    </dialog>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
