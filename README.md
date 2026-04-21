@@ -39,6 +39,8 @@ Acesse:
 http://localhost:3000
 ```
 
+Ao iniciar, o MVP carrega uma base de demonstração em memória com pacientes simulados em diferentes cenários: em dia, atrasados, próximos do prazo, PRN, intervalo fixo e Tratar e Estender.
+
 ## Testes
 
 ```bash

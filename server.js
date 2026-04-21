@@ -390,6 +390,167 @@ function seed() {
       applications: [
         { date: addDays(todayISO(), -24), medication: "Bevacizumabe", eye: "OD", response: "atividade", notes: "Reavaliar em 4 semanas." }
       ]
+    },
+    {
+      name: "Renata Albuquerque",
+      phone: "+55 41 96666-0404",
+      email: "renata.albuquerque@example.com",
+      diagnosis: "DMRI neovascular",
+      treatedEye: "OE",
+      medication: "Faricimabe",
+      protocol: { type: "TE", currentIntervalWeeks: 10 },
+      consentWhatsApp: true,
+      consentPush: true,
+      startDate: addDays(todayISO(), -140),
+      notes: "Prefere agendamento no período da manhã.",
+      applications: [
+        { date: addDays(todayISO(), -30), medication: "Faricimabe", eye: "OE", response: "seca_estavel", notes: "Sem fluido intrarretiniano." },
+        { date: addDays(todayISO(), -100), medication: "Faricimabe", eye: "OE", response: "seca_estavel", notes: "Estender intervalo." }
+      ]
+    },
+    {
+      name: "Carlos Eduardo Nogueira",
+      phone: "+55 51 95555-0505",
+      diagnosis: "Edema macular diabético",
+      treatedEye: "AO",
+      medication: "Aflibercepte",
+      protocol: { type: "FIXO", intervalWeeks: 8 },
+      consentWhatsApp: true,
+      startDate: addDays(todayISO(), -180),
+      notes: "Acompanhado pela filha para transporte.",
+      applications: [
+        { date: addDays(todayISO(), -62), medication: "Aflibercepte", eye: "AO", response: "manter", notes: "Controle bimestral." },
+        { date: addDays(todayISO(), -118), medication: "Aflibercepte", eye: "AO", response: "manter", notes: "Boa adesão." }
+      ]
+    },
+    {
+      name: "Sônia Regina Matos",
+      phone: "+55 71 94444-0606",
+      diagnosis: "Oclusão venosa da retina",
+      treatedEye: "OD",
+      medication: "Ranibizumabe",
+      protocol: { type: "PRN", reviewIntervalWeeks: 4 },
+      consentPush: true,
+      startDate: addDays(todayISO(), -92),
+      notes: "Paciente em reavaliação conforme OCT.",
+      applications: [
+        { date: addDays(todayISO(), -35), medication: "Ranibizumabe", eye: "OD", response: "atividade", notes: "Persistência de edema." }
+      ]
+    },
+    {
+      name: "Paulo Henrique Duarte",
+      phone: "+55 85 93333-0707",
+      email: "paulo.duarte@example.com",
+      diagnosis: "Membrana neovascular miópica",
+      treatedEye: "OE",
+      medication: "Bevacizumabe",
+      protocol: { type: "FIXO", intervalWeeks: 4 },
+      consentWhatsApp: true,
+      startDate: addDays(todayISO(), -58),
+      applications: [
+        { date: addDays(todayISO(), -26), medication: "Bevacizumabe", eye: "OE", response: "manter", notes: "Retorno em 4 semanas." }
+      ]
+    },
+    {
+      name: "Lúcia Fernandes Costa",
+      phone: "+55 61 92222-0808",
+      diagnosis: "DMRI neovascular",
+      treatedEye: "OD",
+      medication: "Aflibercepte",
+      protocol: { type: "TE", currentIntervalWeeks: 4 },
+      consentWhatsApp: true,
+      startDate: addDays(todayISO(), -56),
+      notes: "Reduzido intervalo após atividade em OCT.",
+      applications: [
+        { date: addDays(todayISO(), -20), medication: "Aflibercepte", eye: "OD", response: "atividade", notes: "Reativação discreta." }
+      ]
+    },
+    {
+      name: "Marcos Vinícius Lima",
+      phone: "+55 19 91111-0909",
+      diagnosis: "Edema macular diabético",
+      treatedEye: "OE",
+      medication: "Faricimabe",
+      protocol: { type: "TE", currentIntervalWeeks: 8 },
+      consentWhatsApp: false,
+      consentPush: true,
+      startDate: addDays(todayISO(), -110),
+      applications: [
+        { date: addDays(todayISO(), -14), medication: "Faricimabe", eye: "OE", response: "seca_estavel", notes: "Boa resposta anatômica." },
+        { date: addDays(todayISO(), -70), medication: "Faricimabe", eye: "OE", response: "manter", notes: "Sem intercorrências." }
+      ]
+    },
+    {
+      name: "Adriana Pires Gomes",
+      phone: "+55 27 90000-1010",
+      email: "adriana.pires@example.com",
+      diagnosis: "Outra indicação retiniana",
+      treatedEye: "OD",
+      medication: "Ranibizumabe",
+      protocol: { type: "PRN", reviewIntervalWeeks: 6 },
+      consentWhatsApp: true,
+      startDate: addDays(todayISO(), -7),
+      notes: "Caso novo aguardando primeira aplicação registrada.",
+      applications: []
+    },
+    {
+      name: "Roberto Seixas Andrade",
+      phone: "+55 62 98800-1111",
+      diagnosis: "Oclusão venosa da retina",
+      treatedEye: "OE",
+      medication: "Aflibercepte",
+      protocol: { type: "FIXO", intervalWeeks: 4 },
+      consentWhatsApp: true,
+      startDate: addDays(todayISO(), -90),
+      notes: "Faltou ao último agendamento; prioridade para contato.",
+      applications: [
+        { date: addDays(todayISO(), -45), medication: "Aflibercepte", eye: "OE", response: "manter", notes: "Manter mensal; risco de perda de seguimento." }
+      ]
+    },
+    {
+      name: "Beatriz Moura Tavares",
+      phone: "+55 48 97700-1212",
+      diagnosis: "DMRI neovascular",
+      treatedEye: "AO",
+      medication: "Faricimabe",
+      protocol: { type: "TE", currentIntervalWeeks: 12 },
+      consentPush: true,
+      startDate: addDays(todayISO(), -210),
+      notes: "Tratamento bilateral em fase estável.",
+      applications: [
+        { date: addDays(todayISO(), -72), medication: "Faricimabe", eye: "AO", response: "seca_estavel", notes: "Máximo intervalo planejado." },
+        { date: addDays(todayISO(), -156), medication: "Faricimabe", eye: "AO", response: "seca_estavel", notes: "Estável." }
+      ]
+    },
+    {
+      name: "Nelson Ferreira Reis",
+      phone: "+55 98 96600-1313",
+      diagnosis: "Edema macular diabético",
+      treatedEye: "OD",
+      medication: "Bevacizumabe",
+      protocol: { type: "FIXO", intervalWeeks: 4 },
+      consentWhatsApp: true,
+      startDate: addDays(todayISO(), -40),
+      notes: "Paciente com aplicação prevista para hoje.",
+      applications: [
+        { date: addDays(todayISO(), -28), medication: "Bevacizumabe", eye: "OD", response: "manter", notes: "Repetir em 4 semanas." }
+      ]
+    },
+    {
+      name: "Tatiana Ribeiro Castro",
+      phone: "+55 13 95500-1414",
+      email: "tatiana.castro@example.com",
+      diagnosis: "Membrana neovascular miópica",
+      treatedEye: "OE",
+      medication: "Ranibizumabe",
+      protocol: { type: "PRN", reviewIntervalWeeks: 4 },
+      consentWhatsApp: true,
+      consentPush: true,
+      startDate: addDays(todayISO(), -18),
+      notes: "Reavaliação próxima; secretária deve confirmar presença.",
+      applications: [
+        { date: addDays(todayISO(), -25), medication: "Ranibizumabe", eye: "OE", response: "manter", notes: "Avaliar necessidade." }
+      ]
     }
   ];
 
